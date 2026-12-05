@@ -3,12 +3,16 @@ from django.shortcuts import render
 
 
 def home(request):
+    total = 0
+
     expenses = [
         {"title": "Lunch", "amount": 250000, "category": "Food"},
         {"title": "Taxi", "amount": 150000, "category": "Transport"},
         {"title": "Book", "amount": 500000, "category": "Education"},
     ]
-    context = {"expenses": expenses}
+    for expense in expenses:
+        total += expense["amount"]
+    context = {"expenses": expenses, "total": total}
     return render(request, "expenses/home.html", context)
 
 
