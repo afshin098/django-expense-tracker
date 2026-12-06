@@ -20,7 +20,20 @@
         <td>{{ expense.category}}</td>
       </tr>
       {% endfor %}
-    </table> 
-    <p>Total: {{ total|intcomma }}</p>
+    </table>
+    <table border="1">
+      <tr>
+        <th>Category</th>
+        <th>Total</th>
+        <th>Percentage</th>
+      </tr>
+      {% for item in category_summary %}
+      <tr>
+        <td>{{ item.category }}</td>
+        <td>{{ item.total|intcomma }}</td>
+        <td>{{ item.percentage}}</td>
+      </tr>
+      {% endfor %}
+      </table>
   </body>
 </html>
